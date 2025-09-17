@@ -1,6 +1,7 @@
 
-//en los formularios controlados los valores de los campos se controlan por el estado del componente 
+//en los formularios controlados los valores de los campos se controlan por el estado del componente
 //los formularios controlados ocupan menos recursos
+// trabajamos las validaciones del formulario pero de manera "nativa" sin usar libreria
 
 import { useState, type FormEvent } from "react"
 
@@ -28,15 +29,33 @@ const FormControlado = () => {
 
     // esta keyof typeof touched es una forma de hacer mas dinamico esta seccion 
     const handleBlur = (field: keyof typeof touched) => {
+        // forma mas segura de modificar estados
+        setTouched((prev) => ({
+            // lo que le digo es : coloca los mismos datos que tengo originalment username: false,  color: false, accept: false, pero cambialos a true
+            ...prev,
+            [field]: true
+        }));
 
-
-    }
+    };
 
 
 
 
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault();
+
+        // cuando envie el formulario con submit tambien me gustaria validar
+        setTouched({
+            username: true,
+            color: true,
+            accept: true
+        })
+
+
+        // se enviara siempre y cuando se paden las validaciones
+        if (username.length >= 3 && color !== "" && accept) {
+            alert("enviando informacion")
+        }
 
         console.log({ username, color, accept })
     }
@@ -56,7 +75,11 @@ const FormControlado = () => {
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
                             //validacion con bootstrap
-                            className={`form-control ${username.length <= 3 && "is-invalid"}`}
+                            className={`form-control ${touched.username && (
+                                username.length >= 3 ? "is-valid" : "is-invalid"
+                            )
+                                }`}
+                            onBlur={() => handleBlur("username")}
                         />
 
                         <div className="invalid-feedback"> El user name debe tener mínimo 3 carácteres</div>
@@ -64,7 +87,7 @@ const FormControlado = () => {
 
 
                     <div className="mb-3">
-                        <select value={color} onChange={(e) => setColor(e.target.value)} className="form-select">
+                        <select value={color} onChange={(e) => setColor(e.target.value)} className="form-select" onBlur={() => handleBlur("color")}>
                             <option value="" disabled >Selecciona un color</option>
                             <option value="red">Rojo</option>
                             <option value="azul">Azul</option>
@@ -81,6 +104,7 @@ const FormControlado = () => {
                             checked={accept}
                             onChange={(e) => setAccept(e.target.checked)}
                             className="form-check-input"
+                            onBlur={() => handleBlur("accept")}
                         />
                         <label className="form-check-label">acepta las condiciones</label>
 
