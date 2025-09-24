@@ -23,22 +23,17 @@ const FormControlado = () => {
         accept: false
     })
 
-    //funcion que detecta o modifica el estado`
-    //type es de typescrip que le dice que Field puede ser usarname, color o accept
-    //type Field = "username" | "color" | "accept"
 
     // esta keyof typeof touched es una forma de hacer mas dinamico esta seccion 
     const handleBlur = (field: keyof typeof touched) => {
         // forma mas segura de modificar estados
         setTouched((prev) => ({
-            // lo que le digo es : coloca los mismos datos que tengo originalment username: false,  color: false, accept: false, pero cambialos a true
+            // lo que le digo es : coloca los mismos datos que tengo originalmente username: false,  color: false, accept: false, pero cambialos a true
             ...prev,
             [field]: true
         }));
 
     };
-
-
 
 
     const handleSubmit = (e: FormEvent) => {
@@ -52,7 +47,7 @@ const FormControlado = () => {
         })
 
 
-        // se enviara siempre y cuando se paden las validaciones
+        // se enviara siempre y cuando se pasen las validaciones
         if (username.length >= 3 && color !== "" && accept) {
             alert("enviando informacion")
         }
@@ -87,7 +82,16 @@ const FormControlado = () => {
 
 
                     <div className="mb-3">
-                        <select value={color} onChange={(e) => setColor(e.target.value)} className="form-select" onBlur={() => handleBlur("color")}>
+                        <select value={color} onChange={(e) => setColor(e.target.value)}
+                            onBlur={() => handleBlur("color")}
+                            className={
+                                `form-select ${touched.color && (
+                                    color != "" ? "is-valid" : "is-invalid"
+                                )}
+                                `
+
+                            }
+                        >
                             <option value="" disabled >Selecciona un color</option>
                             <option value="red">Rojo</option>
                             <option value="azul">Azul</option>
@@ -103,7 +107,7 @@ const FormControlado = () => {
                             type="checkbox"
                             checked={accept}
                             onChange={(e) => setAccept(e.target.checked)}
-                            className="form-check-input"
+                            className={`form - check - input ${touched.accept && (accept ? "is-valid" : "is-invalid")}`}
                             onBlur={() => handleBlur("accept")}
                         />
                         <label className="form-check-label">acepta las condiciones</label>
