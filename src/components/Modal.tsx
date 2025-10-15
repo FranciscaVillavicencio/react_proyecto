@@ -5,15 +5,15 @@ import { useEffect } from "react"
 
 const Modal = () => {
 
-    useEffect(() => {
 
+
+    useEffect(() => {
         //timer
         const timer = setInterval(() => {
             console.log("me ejecuto cada segundo")
         }, 1000)
 
-
-        // la funcion que nosotros pasamos como primer argumento, tambien puede retirnar una funcioon de limpieza
+        // la funcion que nosotros pasamos como primer argumento, tambien puede retornar una funcion de limpieza
         // se ejecuta cuando se desmonta el componente
         return () => {
             clearInterval(timer)

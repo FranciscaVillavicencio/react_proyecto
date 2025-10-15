@@ -1,5 +1,5 @@
 
-import { useState } from "react"
+//import { useState } from "react"
 import './App.css'
 // import MyButton from './components/MyButton'
 // import Card from './components/Card'
@@ -8,12 +8,13 @@ import './App.css'
 //import FormNoControlado from './components/FormNoControlado';
 // import FormControlado from './components/FormControlado';
 // import UsoUseEfecct from './components/UsoUseEfecct';
-import Modal from './components/Modal';
+//import Modal from './components/Modal';
+import UsoApi from './components/UsoApi';
 
 function App() {
 
   {/* //para ejemplo de limpieza de useEffect */ }
-  const [isOpen, setIsOpen] = useState(true)
+  // const [isOpen, setIsOpen] = useState(true)
 
   return (
     <>
@@ -29,10 +30,17 @@ function App() {
 
 
         {/* //para ejemplo de limpieza de useEffect */}
-        <button className="btn btn-primary" onClick={() => setIsOpen(!isOpen)}>{isOpen ? "Cerrar" : "Abrir"}</button>
-        {isOpen && <Modal />}
+        {/* <button className="btn btn-primary" onClick={() => setIsOpen(!isOpen)}>
+          {
+            isOpen ? "Cerrar" : "Abrir"
+          }
+        </button> */}
 
+        {/* el modal lo mostramos cuando el open sea true */}
+        {/* {isOpen && <Modal />} */}
 
+        {/* ejercicio uso de Api */}
+        <UsoApi />
 
 
       </div>
